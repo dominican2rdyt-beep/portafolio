@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- [EDITAR] Título que aparece en la pestaña del navegador -->
+<title>TuNick | Portafolio</title>
+<meta name="description" content="Portafolio de staff y configurador de servidores Minecraft">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   COLORES Y FUENTES  →  cambia aquí el look de toda la página
+   ========================================================== */
+:root {
+  --fondo:        #0e1420;   /* fondo de la página */
+  --fondo-2:      #151d2d;   /* fondo de tarjetas */
+  --borde:        #26324a;   /* bordes */
+  --texto:        #e6ebf5;   /* texto principal */
+  --texto-suave:  #9aa8c4;   /* texto secundario */
+  --acento:       #4ade80;   /* color principal (verde) */
+  --acento-2:     #facc15;   /* color secundario (dorado) */
+  --fuente-titulos: "Chakra Petch", system-ui, sans-serif;
+  --fuente-texto:   "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  line-height: 1.65;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--acento-2); outline-offset: 3px; }
+
+.contenedor { width: min(1040px, 92%); margin-inline: auto; }
+section { padding: 72px 0 0; }
+h2 {
+  font-family: var(--fuente-titulos);
+  font-size: 1.7rem;
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+h2::after { content: ""; flex: 1; height: 2px; background: var(--borde); }
+
+/* ---------- HERO ---------- */
+.hero {
+  padding: 96px 0 72px;
+  border-bottom: 2px solid var(--borde);
+  background:
+    linear-gradient(var(--fondo) 0 0) padding-box,
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(74,222,128,.05) 39px 40px),
+    repeating-linear-gradient(0deg,  transparent 0 39px, rgba(74,222,128,.05) 39px 40px);
+  background-color: var(--fondo);
+}
+.insignia {
+  display: inline-block;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: .85rem;
+  color: var(--fondo);
+  background: var(--acento);
+  padding: 4px 12px;
+  /* esquinas cuadradas, estilo bloque */
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2.8rem, 9vw, 6rem);
+  line-height: 1;
+  letter-spacing: -.02em;
+  margin-bottom: 14px;
+}
+.hero .rol { font-size: 1.25rem; color: var(--acento-2); font-weight: 600; margin-bottom: 8px; }
+.hero .lugar { color: var(--texto-suave); }
+
+/* ---------- SOBRE MÍ ---------- */
+.sobre p { max-width: 68ch; margin-bottom: 20px; color: var(--texto-suave); }
+.sobre p strong { color: var(--texto); }
+.lista-check { list-style: none; display: grid; gap: 10px; max-width: 68ch; }
+.lista-check li { padding-left: 32px; position: relative; }
+.lista-check li::before {
+  content: "✔"; position: absolute; left: 0; top: 0;
+  color: var(--acento); font-weight: 700;
+}
+
+/* ---------- SERVICIOS ---------- */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+}
+.tarjeta {
+  background: var(--fondo-2);
+  border: 2px solid var(--borde);
+  padding: 22px;
+  transition: border-color .2s, transform .2s;
+}
+.tarjeta:hover { border-color: var(--acento); transform: translateY(-3px); }
+.tarjeta h3 { font-family: var(--fuente-titulos); font-size: 1.15rem; margin-bottom: 8px; }
+.tarjeta p { color: var(--texto-suave); font-size: .95rem; }
+
+/* ---------- EXPERIENCIA ---------- */
+.linea { border-left: 3px solid var(--borde); padding-left: 28px; display: grid; gap: 28px; }
+.puesto { position: relative; }
+.puesto::before {
+  content: ""; position: absolute; left: -37px; top: 8px;
+  width: 14px; height: 14px; background: var(--acento); border: 3px solid var(--fondo);
+}
+.puesto h3 { font-family: var(--fuente-titulos); font-size: 1.2rem; }
+.puesto .estado { color: var(--acento-2); font-size: .9rem; font-weight: 600; margin-bottom: 10px; }
+.puesto ul { list-style: none; display: grid; gap: 6px; color: var(--texto-suave); }
+.puesto li { padding-left: 18px; position: relative; }
+.puesto li::before { content: "▪"; position: absolute; left: 0; color: var(--acento); }
+
+/* ---------- HERRAMIENTAS ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  background: var(--fondo-2);
+  border: 2px solid var(--borde);
+  padding: 6px 14px;
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+/* ---------- CONTACTO ---------- */
+.botones { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+.boton {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 22px;
+  border: 2px solid var(--acento);
+  color: var(--acento);
+  transition: background .2s, color .2s;
+}
+.boton:hover { background: var(--acento); color: var(--fondo); }
+.boton.lleno { background: var(--acento); color: var(--fondo); }
+.boton.lleno:hover { background: transparent; color: var(--acento); }
+.disponible { color: var(--texto-suave); }
+
+footer {
+  margin-top: 80px; padding: 26px 0;
+  border-top: 2px solid var(--borde);
+  color: var(--texto-suave); font-size: .85rem; text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tarjeta, .boton { transition: none; }
+  .tarjeta:hover { transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================================
+     HERO  →  nombre, rol y ubicación
+     ========================================================== -->
+<header class="hero">
+  <div class="contenedor">
+    <span class="insignia">Staff Profesional Minecraft</span>   <!-- [EDITAR] etiqueta superior -->
+    <h1>TuNick</h1>                                              <!-- [EDITAR] tu nombre / nick -->
+    <p class="rol">Configurador &amp; Coordinador de Servidores Minecraft</p>  <!-- [EDITAR] tu rol -->
+    <p class="lugar">📍 Tu ciudad, tu país</p>                   <!-- [EDITAR] ubicación (puedes borrar la línea) -->
+  </div>
+</header>
+
+<main class="contenedor">
+
+  <!-- ==========================================================
+       SOBRE MÍ
+       ========================================================== -->
+  <section class="sobre" id="sobre-mi">
+    <h2>👋 Sobre mí</h2>
+    <!-- [EDITAR] párrafo de presentación -->
+    <p>Soy <strong>Tu Nombre</strong> y tengo <strong>X años de experiencia</strong> en el mundo de Minecraft y Discord. Combino trabajo técnico con liderazgo: no solo instalo, <strong>diseño, adapto y lidero</strong>.</p>
+    <!-- [EDITAR] puntos fuertes (copia/borra líneas <li> a gusto) -->
+    <ul class="lista-check">
+      <li>Años configurando servidores y espacios de Discord</li>
+      <li>Experiencia en equipos de staff con proyectos activos</li>
+      <li>Personalización propia: menús, rangos, sistemas y tablas con <strong>TAB</strong> a medida</li>
+      <li>Responsable, activo y resolutivo: respuestas rápidas y decisiones justas</li>
+      <li>En constante aprendizaje y mejora</li>
+    </ul>
+  </section>
+
+  <!-- ==========================================================
+       SERVICIOS  →  cada <article> es una tarjeta
+       ========================================================== -->
+  <section id="servicios">
+    <h2>🚀 Servicios</h2>
+    <div class="rejilla">
+      <article class="tarjeta">
+        <h3>🔧 Plugins &amp; Sistemas</h3>
+        <p>TAB, LuckPerms, FAWE, EssentialsX, AuthMe y más.</p>
+      </article>
+      <article class="tarjeta">
+        <h3>✨ Personalización a medida</h3>
+        <p>Rangos, menús, kits, mensajes, animaciones y sistemas adaptados.</p>
+      </article>
+      <article class="tarjeta">
+        <h3>📊 TAB</h3>
+        <p>Configuración completa de tablas, nombres, prefijos y animaciones.</p>
+      </article>
+      <article class="tarjeta">
+        <h3>🤖 Discord</h3>
+        <p>Estructura, canales, roles, permisos, bots y automatización.</p>
+      </article>
+      <article class="tarjeta">
+        <h3>🤝 Coordinación</h3>
+        <p>Organización de equipos, reglas internas y seguimiento de tareas.</p>
+      </article>
+      <article class="tarjeta">
+        <h3>🛡️ Comunidad</h3>
+        <p>Moderación, resolución de conflictos y atención a jugadores.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       EXPERIENCIA  →  cada <div class="puesto"> es un servidor/proyecto
+       ========================================================== -->
+  <section id="experiencia">
+    <h2>💼 Experiencia</h2>
+    <div class="linea">
+
+      <div class="puesto">
+        <h3>Nombre del Servidor 1 — Helper → Moderador → Coordinador</h3>  <!-- [EDITAR] servidor y cargos -->
+        <p class="estado">Finalizado</p>                                    <!-- [EDITAR] estado -->
+        <ul>
+          <li>Ingresé como Helper y ascendí hasta Coordinador</li>
+          <li>Moderación activa y resolución de conflictos</li>
+          <li>Guía e inducción a miembros nuevos del equipo</li>
+        </ul>
+      </div>
+
+      <div class="puesto">
+        <h3>Nombre del Servidor 2 — Helper → Moderador → Admin de chat</h3>
+        <p class="estado">Funciones: apoyo a personal nuevo y moderación</p>
+        <ul>
+          <li>Recorrido completo por los cargos del equipo</li>
+          <li>Mantenimiento del orden y atención a jugadores</li>
+          <li>Apoyo constante al equipo y buena comunicación entre áreas</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       HERRAMIENTAS  →  cada <span class="chip"> es una etiqueta
+       ========================================================== -->
+  <section id="herramientas">
+    <h2>🛠️ Herramientas</h2>
+    <div class="chips">
+      <span class="chip">YAML &amp; JSON</span>
+      <span class="chip">Permisos &amp; Rangos</span>
+      <span class="chip">TAB</span>
+      <span class="chip">LuckPerms</span>
+      <span class="chip">FAWE</span>
+      <span class="chip">EssentialsX</span>
+      <span class="chip">AuthMe</span>
+      <span class="chip">Discord</span>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       CONTACTO  →  enlaces de los botones
+       ========================================================== -->
+  <section id="contacto">
+    <h2>📬 Contacto</h2>
+    <div class="botones">
+      <!-- [EDITAR] pon tu enlace de Discord (invitación o perfil) en href -->
+      <a class="boton lleno" href="https://discord.com/users/TU_ID" target="_blank" rel="noopener">💬 Discord TuNick</a>
+      <!-- [EDITAR] pon tu correo en href (después de mailto:) y en el texto -->
+      <a class="boton" href="mailto:tucorreo@ejemplo.com">📧 tucorreo@ejemplo.com</a>
+    </div>
+    <p class="disponible">📌 Disponible de inmediato — listo para sumarme a proyectos 🚀</p>
+  </section>
+
+</main>
+
+<!-- [EDITAR] pie de página -->
+<footer>© 2026 TuNick — Portafolio de Servicios</footer>
+
+</body>
+</html>
